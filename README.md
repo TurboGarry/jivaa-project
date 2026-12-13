@@ -130,6 +130,67 @@ Set `VITE_AUTH_API_URL` in `.env` using [.env.example](./.env.example) to connec
 - `POST /auth/logout`
 - `POST /auth/forgot-password`
 
+## Phase 1: Public Homepage Development
+
+The first phase focused on designing and developing the public-facing homepage of Jivaa, establishing the platform's visual identity and providing users with easy access to its two primary services: baby and elderly care products, and professional caregiver hiring.
+
+The homepage was developed using React.js, Vite, Tailwind CSS, and React Router, following a modern, responsive design approach with a consistent Mint & Lavender color theme.
+
+# Key Features Implemented
+
+- Responsive Navigation Bar: Developed a two-row navigation system providing access to shopping categories, caregiver services, user authentication, and the shopping cart.
+
+- Hero Section: Designed a split hero banner highlighting Baby Care and Elderly Care services, with separate calls-to-action for shopping and hiring caregivers.
+
+- Trust Highlights: Added four individual cards showcasing the platform's key trust factors and service benefits.
+
+- Shop by Category: Created separate Baby Care and Adult Care sections with eight product categories for easy product discovery.
+
+- Caregiver Services: Introduced dedicated service cards for hiring professional nannies and elderly attendants.
+
+- Featured Products: Developed a product showcase with category filters (All, Baby Care, and Adult Care), product pricing, and Add to Cart functionality.
+
+- How Jivaa Works: Implemented an interactive two-tab section explaining the shopping process and the caregiver hiring workflow, including admin-managed verification and allocation.
+
+- Footer: Designed a multi-column dark teal footer containing brand information, shopping navigation, caregiver services, contact details, and policy links.
+
+# Technical Highlights
+
+- Component-based React architecture.
+- Reusable UI components and centralized design tokens.
+- Responsive layouts for desktop, tablet, and mobile devices.
+- React Router for frontend navigation.
+- Mock product data for displaying featured products.
+- Consistent Mint & Lavender design system across all homepage sections.
+- Outcome: Successfully developed a responsive public homepage that introduces Jivaa's services, establishes its brand identity, and provides users with an intuitive entry point into the platform.
+
+## Phase 2: E-Commerce Product Listing Development
+
+The second phase focused on developing Jivaa's e-commerce product listing functionality, enabling users to explore and discover baby care and adult hygiene products through an organized and user-friendly shopping interface.
+
+A dedicated product catalog was implemented with separate browsing experiences for Baby Care and Adult Care products, supported by reusable React components and interactive filtering functionality.
+
+# Key Features Implemented
+
+- Product Catalog: Developed a centralized product listing interface containing 16 sample products across baby care and adult care categories.
+
+- Category-Based Browsing: Implemented separate browsing routes for Baby Care and Adult Care products, with support for individual product categories.
+
+- Product Search: Added search functionality to help users find products by name and relevant information.
+
+- Category Filtering: Enabled users to filter products according to their selected product categories.
+
+- Price Filtering: Implemented price-based filtering to help users find products within their preferred budget.
+
+- Stock Availability Filtering: Added filtering options to distinguish between available and unavailable products.
+
+- Product Sorting: Enabled sorting based on relevant product attributes, including price.
+
+- Reusable Product Components: Developed reusable components such as ProductCard, ProductGrid, and ProductFilters to maintain consistency and simplify future development.
+
+- Add to Cart: Integrated product cards with the shopping cart functionality, allowing users to add selected products to their cart.
+
+
 ## Phase 3 authentication foundation
 
 Authentication routes and role-aware dashboards are included in this frontend. Since this repository has no backend, the default development mode uses an explicitly labeled in-memory mock adapter in `src/services/authService.js`. It does not persist passwords, identity documents, or sensitive profile data in browser storage. Mock session profiles are stored only to demonstrate session restoration.
