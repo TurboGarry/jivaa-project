@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root {
+  font-family: Inter, sans-serif;
+  color: #334c4b;
+  background: #f7f9f6;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: Poppins, sans-serif;
+}
+button,
+a {
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid #8064ad;
+  outline-offset: 3px;
+}
+.container-jivaa {
+  @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+.section-jivaa {
+  @apply py-12 md:py-16;
+}
+.card-jivaa {
+  @apply rounded-card bg-white shadow-soft;
+}
+.btn-primary {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-teal px-5 py-2 font-semibold text-white hover:bg-deep;
+}
+.btn-outline {
+  @apply inline-flex min-h-11 items-center justify-center rounded-full border-2 border-teal px-5 py-2 font-semibold text-teal hover:bg-white;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  button,
+  a {
+    transition: none;
+  }
+}

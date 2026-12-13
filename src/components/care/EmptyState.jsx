@@ -1,0 +1,1 @@
+export default function EmptyState({ title, children, action }) { return <div className="card-jivaa p-8 text-center"><h2 className="font-heading text-xl font-semibold">{title}</h2>{children && <p className="mt-2 text-slate-600">{children}</p>}{action}</div>; }

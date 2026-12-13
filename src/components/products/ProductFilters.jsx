@@ -1,0 +1,12 @@
+import { categories } from "../../data/mockData";
+export default function ProductFilters({ audience, filters, onChange, resultCount }) {
+  const available = audience ? categories[audience] : [...categories.baby, ...categories.adult];
+  const update = (key, value) => onChange({ ...filters, [key]: value });
+  return <div className="card-jivaa mt-6 p-4 md:p-5"><div className="grid gap-3 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_auto] lg:items-end">
+    <label className="text-sm font-semibold text-teal">Search products<input value={filters.search} onChange={(e) => update("search", e.target.value)} placeholder="Search essentials..." className="mt-1 w-full rounded-xl border border-slate-200 bg-cream px-4 py-3 font-normal" /></label>
+    <label className="text-sm font-semibold text-teal">Category<select value={filters.subcategory} onChange={(e) => update("subcategory", e.target.value)} className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-3 font-normal"><option value="">All categories</option>{available.map((category) => <option key={`${category.slug}-${category.name}`} value={category.slug}>{category.name}</option>)}</select></label>
+    <label className="text-sm font-semibold text-teal">Price<select value={filters.maxPrice} onChange={(e) => update("maxPrice", e.target.value)} className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-3 font-normal"><option value="">Any price</option><option value="300">Under ₹300</option><option value="500">Under ₹500</option><option value="700">Under ₹700</option></select></label>
+    <label className="text-sm font-semibold text-teal">Sort<select value={filters.sort} onChange={(e) => update("sort", e.target.value)} className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-3 font-normal"><option value="">Recommended</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name</option><option value="stock">Availability</option></select></label>
+    <label className="flex items-center gap-2 pb-3 text-sm font-semibold text-teal"><input type="checkbox" checked={filters.inStock} onChange={(e) => update("inStock", e.target.checked)} className="h-4 w-4 accent-teal" /> In stock</label>
+  </div><p className="mt-4 text-sm text-slate-500" aria-live="polite">Showing {resultCount} {resultCount === 1 ? "essential" : "essentials"}</p></div>;
+}

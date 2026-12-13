@@ -1,0 +1,13 @@
+import { Link } from "react-router-dom";
+import { Activity, LockKeyhole, Settings2, ShieldCheck, UsersRound } from "lucide-react";
+import DashboardLayout from "../../components/dashboard/DashboardLayout";
+import StatCard from "../../components/dashboard/StatCard";
+import ActivityTimeline from "../../components/dashboard/ActivityTimeline";
+import MiniBarChart from "../../components/dashboard/MiniBarChart";
+import DataTable from "../../components/dashboard/DataTable";
+import StatusBadge from "../../components/care/StatusBadge";
+import { adminActivities } from "../../data/dashboardData";
+
+const adminRows = [{ id: "ops-1", name: "Operations team", role: "OPERATIONS_ADMIN", access: "Active", lastActivity: "Today" }, { id: "ops-2", name: "Review queue", role: "Care operations", access: "Monitored", lastActivity: "Yesterday" }, { id: "ops-3", name: "Audit log", role: "Platform oversight", access: "Coming soon", lastActivity: "—" }];
+
+export default function SuperAdminDashboard() { const columns = [{ key: "name", label: "Area" }, { key: "role", label: "Scope" }, { key: "access", label: "Status", render: (row) => <StatusBadge status={row.access === "Active" ? "VERIFIED" : row.access === "Monitored" ? "UNDER_REVIEW" : "PENDING"} /> }, { key: "lastActivity", label: "Last activity" }]; return <DashboardLayout title="Platform oversight" description="Review high-level platform health and administrative access. Detailed permissions remain backend-controlled." actions={<Link className="btn-outline" to="/dashboard/operations">Open operations view</Link>}><div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"><StatCard label="Platform status" value="Healthy" icon={Activity} tone="mint" /><StatCard label="Active users" value="128" detail="Mock total" icon={UsersRound} /><StatCard label="Admin access" value="4" detail="Role records" icon={LockKeyhole} tone="peach" /><StatCard label="Audit events" value="342" detail="Mock events" icon={ShieldCheck} /></div><div className="mt-6 grid gap-6 xl:grid-cols-[1.2fr_0.8fr]"><ActivityTimeline items={adminActivities} title="Platform activity" /><MiniBarChart title="Monthly activity" values={[18, 25, 22, 31, 28, 36]} labels={["Jun", "Jul", "Aug", "Sep", "Oct", "Nov"]} /></div><section className="mt-6"><div className="mb-4 flex items-center gap-3"><Settings2 className="text-teal" /><div><h2 className="font-heading text-2xl font-bold text-teal">Administrative access</h2><p className="mt-1 text-sm text-slate-600">Frontend overview only; no privilege changes are performed here.</p></div></div><DataTable columns={columns} rows={adminRows} /></section></DashboardLayout>; }

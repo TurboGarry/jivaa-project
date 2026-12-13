@@ -1,0 +1,8 @@
+import { Link } from "react-router-dom";
+import useAuth from "../../hooks/useAuth";
+import { useCare } from "../../context/CareContext";
+import { categoryLabels, shiftLabels } from "../../data/careData";
+import StatusBadge from "../../components/care/StatusBadge";
+import EmptyState from "../../components/care/EmptyState";
+
+export default function CareRequestsPage() { const { user } = useAuth(); const { requests } = useCare(); const mine = requests.filter((request) => request.clientId === user.id); return <main className="container-jivaa section-jivaa min-h-[55vh]"><div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-widest text-teal">Your care journey</p><h1 className="mt-2 font-heading text-3xl font-bold">Care requests</h1><p className="mt-2 text-slate-600">Review matching progress, proposed placements, and active support.</p></div><Link className="btn-primary" to="/caregivers/request">New care request</Link></div><div className="mt-8 space-y-4">{mine.length ? mine.map((request) => <Link key={request.id} to={`/care/requests/${request.id}`} className="card-jivaa flex flex-wrap items-center justify-between gap-4 p-5 hover:-translate-y-0.5"><div><h2 className="font-heading text-lg font-semibold">{categoryLabels[request.caregiverType]} · {request.location}</h2><p className="mt-1 text-sm text-slate-600">Starts {request.startDate} · {shiftLabels[request.shiftType]}</p></div><StatusBadge status={request.status} /></Link>) : <EmptyState title="No care requests yet">When you submit a request, its review and matching progress will appear here.</EmptyState>}</div></main>; }
