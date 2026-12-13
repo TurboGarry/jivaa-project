@@ -32,7 +32,103 @@ Open the URL shown by Vite (usually http://localhost:5173).
 5. Build verification and admin-managed caregiver matching on the server.
 6. Add policies, contact details, accessibility QA, and end-to-end tests.
 
-**Important:** Prices, stock values, and catalog data are illustrative. The frontend does not verify users, process payments, or place real caregiver bookings.
+## Project architecture
+
+The application follows a feature-oriented React architecture. Routing and global providers are composed at the application boundary; pages compose reusable feature components; contexts own interactive client state; and utilities contain deterministic business rules that can later be moved behind an API.
+
+```text
+src/
+├── main.jsx                    # React entry point and global stylesheet bootstrap
+├── App.jsx                     # BrowserRouter, providers, and route definitions
+├── components/                 # Reusable UI grouped by feature
+│   ├── auth/                   # Auth forms and route/role guards
+│   ├── care/                   # Caregiver cards, matching, status, and timeline UI
+│   ├── dashboard/              # Shared dashboard layout, tables, stats, and controls
+│   ├── home/                   # Homepage sections
+│   ├── products/               # Product cards, grids, filters, and catalog controls
+│   ├── Footer.jsx
+│   └── Navbar.jsx
+├── context/                    # Shared client-side state and actions
+│   ├── AuthContext.jsx         # Session, login, registration, profile, and logout
+│   ├── CareContext.jsx         # Care requests, verification metadata, matching, attendance
+│   ├── CartContext.jsx         # Cart reducer and localStorage persistence
+│   └── OrderContext.jsx        # Mock order creation and order state
+├── data/                       # Seed and mock data used by the prototype
+│   ├── careData.js
+│   ├── dashboardData.js
+│   └── mockData.js             # Product catalog and homepage products
+├── hooks/                      # Reusable hooks, including useAuth
+├── pages/                      # Route-level screens, grouped by domain
+│   ├── auth/
+│   ├── care/
+│   ├── caregivers/
+│   ├── dashboards/
+│   └── verification/
+├── services/                   # External integration boundary
+│   └── authService.js          # Mock adapter or HTTP auth API adapter
+├── styles/                     # Global CSS and Tailwind component classes
+└── utils/                      # Validation, roles, catalog, care, and order workflows
+```
+
+### Runtime data flow
+
+```text
+User interaction
+      ↓
+Route page → Feature components → Context action
+                                  ↓
+                         Workflow utility / service
+                                  ↓
+                     Context state → React re-render
+```
+
+- `App.jsx` wraps routes with `CartProvider`, `AuthProvider`, `CareProvider`, and `OrderProvider`.
+- `ProtectedRoute` checks whether a session exists; `RoleGuard` checks the user's role. These are UX guards only, not security boundaries.
+- Product listing pages read `mockData.js` and use `catalog.js` for search, filtering, sorting, and stock-aware results.
+- Cart state is managed by a reducer and persisted in browser `localStorage`; orders are kept in `OrderContext` for the current session.
+- Care requests and caregiver matching are managed by `CareContext`, with state transitions implemented in `careWorkflow.js`.
+- Authentication uses `authService.js`. Without `VITE_AUTH_API_URL`, it uses the labeled development mock; with that variable set, it calls the configured backend endpoints.
+
+## Main routes
+
+### Public shopping and care pages
+
+- `/` — Homepage with care hero, trust highlights, categories, featured products, services, and process sections
+- `/shop`, `/shop/:audience`, `/shop/:audience/:subcategory` — Product listing and filters
+- `/shop/product/:id` — Product detail page
+- `/cart` — Mock cart
+- `/caregivers` and `/caregivers/:type` — Nanny and elderly-care service pages
+
+### Authentication and account
+
+- `/login`, `/register`, `/register/client`, `/register/caregiver`
+- `/forgot-password`, `/profile`, `/checkout`, `/unauthorized`
+
+### Client care workflow
+
+- `/caregivers/request` — Create and review a care request
+- `/care/requests` and `/care/requests/:id` — Track requests and accept, decline, cancel, or support them
+- `/verification/household` — Mock household verification
+- `/care/requests/:id/attendance` — Mock attendance, feedback, complaints, and replacement requests
+
+### Role-based dashboards
+
+- Client: `/dashboard/client`, `/dashboard/client/orders`
+- Caregiver: `/dashboard/caregiver`, `/dashboard/caregiver/assignments`, `/verification/caregiver`
+- Operations admin: `/dashboard/operations`, `/dashboard/operations/manage`, `/dashboard/operations/requests`
+- Super admin: `/dashboard/admin`, `/dashboard/admin/manage`
+
+## Authentication development mode
+
+Set `VITE_AUTH_API_URL` in `.env` using [.env.example](./.env.example) to connect the UI to a real auth service. The expected backend endpoints are:
+
+- `POST /auth/register/client`
+- `POST /auth/register/caregiver`
+- `POST /auth/login`
+- `GET /auth/me`
+- `PATCH /auth/me`
+- `POST /auth/logout`
+- `POST /auth/forgot-password`
 
 ## Phase 3 authentication foundation
 
@@ -73,10 +169,6 @@ The caregiver experience is frontend-only and uses the in-memory `CareContext` p
 
 The mock workflow models `DRAFT`, `SUBMITTED`, `VERIFICATION_PENDING`, `MATCHING`, `PROPOSED`, `CONFIRMED`, `ACTIVE`, `COMPLETED`, `CANCELLED`, and `REJECTED`. It also includes mock verification states, simulated document metadata capture, attendance history, feedback, complaints, and replacement requests. Care requests and uploaded-file metadata remain in memory only; file contents are never read or stored.
 
-
-# Jivaa Phase 2 — Product Listing Page
-
-This project extends the original Jivaa homepage starter. It retains all eight homepage sections and the existing sample cart.
 
 ## Run
 
