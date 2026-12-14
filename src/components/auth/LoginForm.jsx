@@ -29,6 +29,6 @@ export default function LoginForm({ onSuccess }) {
     <div className="flex items-center justify-between gap-3 text-sm"><label className="flex items-center gap-2 text-slate-600"><input type="checkbox" checked={form.remember} onChange={(e) => setForm({ ...form, remember: e.target.checked })} className="accent-teal" /> Keep me signed in</label><Link to="/forgot-password" className="font-semibold text-teal underline">Forgot password?</Link></div>
     <button className="btn-primary w-full disabled:cursor-wait disabled:opacity-60" disabled={loading}>{loading ? "Signing in…" : "Log in"}</button>
     <p className="text-center text-sm text-slate-600">New to Jivaa? <Link to="/register" className="font-semibold text-teal underline">Create an account</Link></p>
-    {isMockAuth && demoCredentials && <p className="rounded-xl bg-[#F0EAFB] p-3 text-xs text-slate-600"><strong>Development demo:</strong> {demoCredentials.email} / {demoCredentials.password}</p>}
+    {/* {isMockAuth && demoCredentials && <p className="rounded-xl bg-[#F0EAFB] p-3 text-xs text-slate-600"><strong>Development demo:</strong> {demoCredentials.email} / {demoCredentials.password}</p>} */}
   </form>;
 }
