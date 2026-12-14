@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { LogOut, Menu, Search, ShoppingCart, UserRound, X } from "lucide-react";
+import { LogOut, Menu, Moon, Search, ShoppingCart, Sun, UserRound, X } from "lucide-react";
 import { useCart } from "../context/CartContext";
+import { useTheme } from "../context/ThemeContext";
 import useAuth from "../hooks/useAuth";
 import { getDashboardPath } from "../utils/roles";
 const links = [
@@ -17,6 +18,7 @@ export default function Navbar() {
   const [query, setQuery] = useState("");
   const { count } = useCart();
   const { user, isLoading, isAuthenticated, logout } = useAuth();
+  const { isDark, toggleTheme } = useTheme();
   return (
     <header className="sticky top-0 z-40 border-b border-slate-100 bg-white/95 backdrop-blur">
       <div className="container-jivaa">
@@ -58,6 +60,15 @@ export default function Navbar() {
                 <button onClick={logout} className="hidden items-center gap-1 text-sm font-semibold text-slate-600 sm:flex" aria-label="Log out"><LogOut size={17} /> Log out</button>
               </div>
             ) : <Link to="/login" className="flex items-center gap-1 text-sm font-semibold text-teal" aria-label="Log in"><UserRound size={19} /> <span className="hidden sm:inline">Log in</span></Link>)}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+              aria-pressed={isDark}
+              className="rounded-full p-2 text-teal hover:bg-[#F0EAFB]"
+            >
+              {isDark ? <Sun size={20} /> : <Moon size={20} />}
+            </button>
             <Link
               to="/cart"
               aria-label={`Cart with ${count} items`}
@@ -88,7 +99,7 @@ export default function Navbar() {
               to={path}
               onClick={() => setOpen(false)}
               className={({ isActive }) =>
-                `text-sm font-semibold hover:text-mint ${isActive ? "text-teal" : "text-slate-600"}`
+                `text-sm font-semibold hover:text-mint ${isActive ? "text-teal dark:text-mint" : "text-slate-600"}`
               }
             >
               {name}

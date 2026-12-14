@@ -45,6 +45,136 @@ input:focus-visible {
 .btn-outline {
   @apply inline-flex min-h-11 items-center justify-center rounded-full border-2 border-teal px-5 py-2 font-semibold text-teal hover:bg-white;
 }
+html.dark {
+  color-scheme: dark;
+  color: #e7f4f1;
+  background: #0f1918;
+}
+html.dark body {
+  background: #0f1918;
+  color: #e7f4f1;
+}
+html.dark .bg-white {
+  background-color: #1a2826;
+}
+html.dark .bg-white\/95 {
+  background-color: rgb(26 40 38 / 0.95);
+}
+html.dark .bg-white\/70 {
+  background-color: rgb(36 53 50 / 0.7);
+}
+html.dark .bg-cream,
+html.dark input:not([type="checkbox"]):not([type="radio"]),
+html.dark textarea,
+html.dark select {
+  background-color: #243532;
+  color: #e7f4f1;
+}
+html.dark .bg-slate-50,
+html.dark .bg-slate-100,
+html.dark .bg-\[\#F7F9F6\],
+html.dark .hover\:bg-\[\#F7F9F6\]:hover {
+  background-color: #152220;
+}
+html.dark .bg-\[\#F0EAFB\],
+html.dark .bg-purple-50,
+html.dark .hover\:bg-\[\#F0EAFB\]:hover {
+  background-color: #2c2640;
+}
+html.dark .bg-\[\#E4F4ED\],
+html.dark .bg-green-50 {
+  background-color: #16352e;
+}
+html.dark .bg-\[\#EDF4F0\] {
+  background-color: #132421;
+}
+html.dark .bg-\[\#FFF3E7\] {
+  background-color: #3a2c22;
+}
+html.dark .bg-red-50 {
+  background-color: #3f2428;
+}
+html.dark .hover\:bg-white:hover {
+  background-color: #243836;
+}
+html.dark .text-teal,
+html.dark .hover\:text-teal:hover {
+  color: #d5eee8;
+}
+html.dark .bg-mint.text-teal,
+html.dark .bg-lavender.text-teal {
+  color: #253f3d;
+}
+html.dark .text-slate-700 {
+  color: #d5e4e0;
+}
+html.dark .text-slate-600 {
+  color: #c5d8d3;
+}
+html.dark .text-slate-500 {
+  color: #a9c0ba;
+}
+html.dark .text-slate-400 {
+  color: #8eaaa4;
+}
+html.dark .text-red-800,
+html.dark .text-red-700 {
+  color: #fecaca;
+}
+html.dark .border-slate-100,
+html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #2c403c;
+}
+html.dark .border-slate-200,
+html.dark .border-t,
+html.dark .border-b,
+html.dark .border-r {
+  border-color: #3d5652;
+}
+html.dark .border-slate-300,
+html.dark .border-teal {
+  border-color: #8ecfc0;
+}
+html.dark .border-white\/20 {
+  border-color: rgb(255 255 255 / 0.2);
+}
+html.dark .border-white\/70 {
+  border-color: rgb(255 255 255 / 0.7);
+}
+html.dark .ring-teal {
+  --tw-ring-color: #64b9a4;
+}
+html.dark .shadow-soft,
+html.dark .hover\:shadow-soft:hover {
+  --tw-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --tw-shadow-colored: 0 10px 30px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+html.dark .card-jivaa {
+  background-color: #1a2826;
+}
+html.dark .btn-primary {
+  background-color: #3e6a66;
+}
+html.dark .btn-primary:hover {
+  background-color: #4d7d78;
+}
+html.dark .btn-outline {
+  border-color: #8ecfc0;
+  color: #d5eee8;
+}
+html.dark .btn-outline:hover {
+  background-color: #243836;
+  color: #f3fbf8;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #8eaaa4;
+}
+html.dark input[type="checkbox"],
+html.dark input[type="radio"] {
+  accent-color: #64b9a4;
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
