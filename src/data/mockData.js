@@ -1,3 +1,31 @@
+import cloudsoftBabyDiapers from "../../assets/Cloudsoft baby diapers.png";
+import comfortPlusAdultDiapers from "../../assets/ComfortPlus Adult Diapers.png";
+import doveBabyWash from "../../assets/Dove baby wash.png";
+import gentleFitBabyDiapers from "../../assets/GentleFit baby diapers.png";
+import idSlipAdultDiapers from "../../assets/ID slip Adult diapers.png";
+import johnsonsBabyLotion from "../../assets/Johnson's Baby lotion.png";
+import maracaBodyWash from "../../assets/maraca body wash.png";
+import niveaBodyLotion from "../../assets/Nivea body lotion.png";
+import pigeonFeedingBottle from "../../assets/Pigeon feeding bottle.png";
+import prevailAdultWipes from "../../assets/prewail Adult wipes.png";
+import pureBabyDiapers from "../../assets/PureBaby baby diapers.png";
+import softTouchBabyWipes from "../../assets/SoftTouch baby wipes.png";
+
+const productImages = {
+  b1: cloudsoftBabyDiapers,
+  b2: gentleFitBabyDiapers,
+  b3: pureBabyDiapers,
+  b4: softTouchBabyWipes,
+  b5: johnsonsBabyLotion,
+  b6: doveBabyWash,
+  b7: pigeonFeedingBottle,
+  a1: comfortPlusAdultDiapers,
+  a2: idSlipAdultDiapers,
+  a3: prevailAdultWipes,
+  a7: niveaBodyLotion,
+  a8: maracaBodyWash,
+};
+
 export const categories = {
   baby: [
     { name: "Baby Diapers", slug: "diapers", emoji: "🧷" },
@@ -31,6 +59,10 @@ export const products = [
   { id: "a7", name: "Nivea Body Lotion", category: "adult", subcategory: "hygiene", price: 399, variant: "pH balanced · 250 ml", emoji: "🧴", stock: 9 },
   { id: "a8", name: "Maraca Body Wash", category: "adult", subcategory: "hygiene", price: 329, variant: "Mild cleanser · 200 ml", emoji: "🌿", stock: 13 },
 ];
+
+products.forEach((product) => {
+  product.image = productImages[product.id];
+});
 
 export const trust = [
   { icon: "ShieldCheck", title: "Two-Way Verification", description: "Caregiver and household checks" },

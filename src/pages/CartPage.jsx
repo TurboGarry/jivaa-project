@@ -17,10 +17,15 @@ export default function CartPage() {
               className="card-jivaa flex items-center justify-between gap-4 p-4"
               key={p.id}
             >
-              <div>
+              <div className="flex min-w-0 items-center gap-4">
+                <div className={`flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl ${p.category === "baby" ? "bg-[#F0EAFB]" : "bg-[#E4F4ED]"}`}>
+                  {p.image && <img src={p.image} alt={p.name} className="h-full w-full object-contain" />}
+                </div>
+                <div>
                 <h2 className="font-semibold">{p.name}</h2>
                 <p className="text-sm text-slate-500">₹{p.price} each</p>
               </div>
+                </div>
               <div className="flex items-center gap-3">
                 <button
                   className="btn-outline px-3"

@@ -43,10 +43,11 @@ export default function FeaturedProducts() {
         {visible.map((p) => (
           <article key={p.id} className="card-jivaa flex flex-col p-3 md:p-5">
             <div
-              className={`flex aspect-[4/3] items-center justify-center rounded-xl text-5xl ${p.category === "baby" ? "bg-[#F0EAFB]" : "bg-[#E4F4ED]"}`}
+              className={`flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl text-[0px] ${p.category === "baby" ? "bg-[#F0EAFB]" : "bg-[#E4F4ED]"}`}
               aria-hidden="true"
             >
               {p.emoji}
+              {p.image && <img src={p.image} alt={p.name} className="h-full w-full object-contain" />}
             </div>
             <h3 className="mt-3 font-heading text-sm font-semibold md:text-base">
               {p.name}
